@@ -1,184 +1,310 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>bp</title>
-  <meta name="description" content="Listen to bp on Spotify, Apple Music, and YouTube.">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f3f2f2">
-  <link rel="canonical" href="https://bp.studio">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ben Passmore (bp): music, apps and games</title>
+<meta name="description" content="I'm Ben. I make dance and house music as bp, and apps and games for your phone.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f2f2">
+<link rel="canonical" href="https://bp.studio/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bp.studio/">
+<meta property="og:title" content="Ben Passmore (bp): music, apps and games">
+<meta property="og:description" content="I'm Ben. I make dance and house music as bp, and apps and games for your phone.">
+<meta property="og:image" content="https://bp.studio/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ben Passmore. Music, apps and games.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url("fonts/archivo.woff2") format("woff2")}
+:root{
+  --bg:#f3f2f2;--ink:#201e1d;--soft:#5f5b59;--mid:#8b8785;--red:#ec3013;--red-deep:#ae1800;
+  --rule:2px solid var(--ink);
+  --gut:clamp(1rem,3.5vw,3rem);
+  --gap:clamp(4.5rem,10vw,9rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 1.125rem/1.5 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+::selection{background:rgba(236,48,19,.3)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
+section{scroll-margin-top:1.5rem}
+h2{font-weight:800;font-size:clamp(3rem,9.5vw,8.5rem);line-height:.95;letter-spacing:-.045em;word-spacing:.07em}
+h3{word-spacing:.06em;font-weight:800;font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.1;letter-spacing:-.025em}
 
-  <!-- Favicons (placeholders — supply /favicon.ico and /favicon.svg) -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+/* Name: BP opens up into the full name */
+.name{padding-top:clamp(1.25rem,2.5vw,2.25rem);font-weight:800;font-size:min(19.2vw,9.5rem);line-height:.92;letter-spacing:-.05em;white-space:nowrap}
+.name .word{display:flex}
+.name b{font-weight:inherit;color:var(--red)}
+.name i{font-style:normal;padding:.2em .08em;margin:-.2em -.08em;max-width:4.7em}
+.name .jamin{color:var(--mid)}
+@media (min-width:800px){
+  .name{display:flex;gap:.2em;font-size:min(9.85vw,14rem)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .name i{animation:open 1s cubic-bezier(.7,0,.15,1) .55s backwards}
+  @keyframes open{from{max-width:0;opacity:0;overflow:hidden}40%{opacity:1}to{max-width:4.7em;overflow:hidden}}
+}
 
-  <!-- Self-hosted font (placeholder — supply /fonts/archivo-800.woff2; falls back to system fonts) -->
-  <!-- Once the file exists, uncomment for faster first paint:
-  <link rel="preload" href="/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin> -->
+/* Intro */
+.intro{display:grid;gap:clamp(1.5rem,3vw,3rem);padding-block:clamp(1.25rem,2.2vw,2rem) clamp(2rem,3.5vw,3.25rem)}
+.intro img{aspect-ratio:3/2;object-fit:cover}
+.intro p{font-size:clamp(1.375rem,2.3vw,2.5rem);line-height:1.25;letter-spacing:-.015em;font-weight:550;max-width:25em;text-wrap:pretty}
+.intro p+p{margin-top:.8em}
+@media (min-width:800px){.intro{grid-template-columns:minmax(0,7fr) minmax(0,6fr);align-items:end}}
 
-  <!-- Open Graph / Twitter (placeholder image — supply /og-image.png, 1200x630) -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bp.studio">
-  <meta property="og:title" content="bp">
-  <meta property="og:description" content="Listen to bp on Spotify, Apple Music, and YouTube.">
-  <meta property="og:image" content="https://bp.studio/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="bp">
-  <meta name="twitter:description" content="Listen to bp on Spotify, Apple Music, and YouTube.">
-  <meta name="twitter:image" content="https://bp.studio/og-image.png">
+/* Rows that flood red, carried over from the first bp.studio */
+.flood{color:var(--ink);text-decoration:none;transition:background-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.flood svg{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;transition:transform .15s}
+@media (hover:hover){.flood:hover{background:var(--red);color:#fff}.flood:hover svg{transform:translate(3px,-3px)}.flood.down:hover svg{transform:translateY(4px)}}
+.flood:focus-visible{background:var(--red);color:#fff;outline-offset:-7px}
+.flood:active{background:var(--red-deep);color:#fff;transition:none}
 
-  <style>
-    @font-face {
-      font-family: "Archivo";
-      font-weight: 800;
-      font-display: swap;
-      src: local("Archivo ExtraBold"), local("Archivo-ExtraBold"),
-           url("/fonts/archivo-800.woff2") format("woff2");
-    }
+.doors{display:grid;border-block:var(--rule)}
+.doors a{display:flex;flex-direction:column;gap:.25rem;padding:1.1rem var(--gut)}
+.doors li+li{border-top:var(--rule)}
+.doors strong{word-spacing:.06em;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:clamp(1.75rem,2.5vw,2.375rem);line-height:1.1;letter-spacing:-.03em}
+.doors span{font-size:1.1875rem;line-height:1.3;font-weight:600}
+@media (min-width:1000px){
+  .doors{grid-template-columns:repeat(4,1fr)}
+  .doors li+li{border-top:0;border-left:var(--rule)}
+  .doors li{display:grid}
+  .doors a{padding:1.5rem 1.5rem 1.75rem;gap:.5rem}
+  .doors li:first-child a{padding-left:var(--gut)}
+}
 
-    :root {
-      --bg: #f3f2f2;          /* ground */
-      --ink: #201e1d;         /* text */
-      --accent: #ec3013;      /* single red accent */
-      --accent-pressed: #ae1800;
-      --rule: 2px solid var(--ink);
-      --gutter: clamp(1rem, 3.5vw, 3rem);
-      --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
-      -webkit-text-size-adjust: 100%;
-    }
-    ::selection { background: rgba(236, 48, 19, 0.3); }
+.block{padding-top:var(--gap)}
+.lead{margin-top:1.25rem;font-size:clamp(1.25rem,1.6vw,1.5rem);line-height:1.4;max-width:34em;text-wrap:pretty}
 
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
+/* Music */
+.release{display:grid;gap:var(--gut);margin-top:clamp(2rem,4vw,3.5rem)}
+@media (min-width:800px){.release{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.release ol{margin-top:1rem}
+.release li.t{padding:.4rem 0;font-size:1.1875rem}
+.listen{border-top:var(--rule);margin-top:2rem}
+.listen li{border-bottom:var(--rule)}
+.listen a{display:flex;justify-content:space-between;align-items:center;padding:.7rem .75rem .7rem 0;font-weight:800;font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.035em;transition:background-color .15s,color .15s,padding .15s}
+@media (hover:hover){.listen a:hover{padding-left:.75rem}}
+.when{color:var(--soft)}
+.singles{max-width:46rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
+.card{display:block;text-decoration:none}
+.card h3{margin-top:.9rem}
+.card h3 + p{margin-top:.2rem}
+@media (hover:hover){.card:hover h3{color:var(--red)}}
+.sets{display:grid;gap:clamp(2rem,3.5vw,3rem) var(--gut);margin-top:2rem}
+.sets img{aspect-ratio:16/9;object-fit:cover}
+@media (min-width:700px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sub{margin-top:clamp(3.5rem,6vw,5.5rem)}
+.sub>h3{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.035em}
 
-    /* Four equal rows filling the viewport, divided by strong 2px rules */
-    .links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100svh;  /* stable height under mobile browser bars */
-      display: grid;
-      grid-auto-rows: minmax(112px, 1fr);
-      border-bottom: var(--rule);
-    }
-    .links li + li { border-top: var(--rule); }
+/* Apps and games */
+.apps{margin-top:1.75rem;border-top:var(--rule)}
+.apps li{display:grid;grid-template-columns:clamp(5rem,11vw,9rem) minmax(0,1fr);gap:.35rem clamp(1rem,2.5vw,2.5rem);padding:clamp(1.25rem,2vw,1.75rem) 0;border-bottom:var(--rule);align-items:center}
+.apps img{border-radius:22.5%}
+.apps p{margin-top:.35rem;max-width:34em}
+.get{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;grid-column:2}
+.get a{font-weight:700;padding:.4rem 0;text-decoration-thickness:2px;text-underline-offset:.25em}
+@media (hover:hover){.get a:hover,.text a:hover{color:var(--red-deep)}}
+@media (min-width:900px){.apps li{grid-template-columns:9rem minmax(0,1fr) auto}.get{grid-column:auto;flex-direction:column;text-align:right;gap:0}}
+.text a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:.2em}
 
-    /* Row layout: index top-left, arrow top-right, label full-width at the bottom */
-    .links a {
-      height: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "num arrow" "label label";
-      grid-template-rows: auto 1fr;
-      gap: 0.5rem var(--gutter);
-      padding: var(--gutter) max(var(--gutter), env(safe-area-inset-right)) var(--gutter) max(var(--gutter), env(safe-area-inset-left));
-      color: var(--ink);
-      text-decoration: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
+/* Two lanes: music and tech, meeting in April 2026 */
+.lanes{width:100%;border-collapse:collapse;margin-top:clamp(2rem,4vw,3.5rem);text-align:left}
+.lanes th,.lanes td{vertical-align:top;padding:1rem 1.5rem 1rem 0;font-weight:inherit;border-top:1px solid #c9c5c3}
+.lanes thead th{border:0;border-bottom:var(--rule);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.125rem);letter-spacing:-.025em;padding-top:0}
+.lanes tbody tr:first-child>*{border-top:0}
+.lanes tbody th{width:22%;color:var(--soft);white-space:nowrap}
+.lanes td{width:39%;font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.35;font-weight:600}
+.lanes .meet>*{background:var(--red);color:#fff;border-color:var(--red);padding-block:1.5rem;font-weight:800;font-size:clamp(1.25rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.lanes .meet>th{padding-left:1rem}
+.lanes .meet+tr>*{border-top:0}
+@media (max-width:699px){
+  .lanes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lanes,.lanes tbody,.lanes tr,.lanes th,.lanes td{display:block;width:auto}
+  .lanes tr{border-top:1px solid #c9c5c3;padding:.9rem 0}
+  .lanes tbody tr:first-child{border-top:var(--rule)}
+  .lanes tbody th,.lanes td{border:0;padding:0}
+  .lanes td:empty{display:none}
+  .lanes .meet{background:var(--red);padding:1.25rem 1rem;border:0}
+  .lanes .meet>*,.lanes .meet>th{padding:0}
+  .lanes .meet td+td{margin-top:.35rem}
+}
 
-    .num {
-      font-size: clamp(0.75rem, 0.7rem + 0.3vw, 0.9375rem);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      font-variant-numeric: tabular-nums;
-      grid-area: num;
-    }
-    /* Keep first/last rows clear of notches and home indicators */
-    .links li:first-child a { padding-top: max(var(--gutter), env(safe-area-inset-top)); }
-    .links li:last-child a { padding-bottom: max(var(--gutter), env(safe-area-inset-bottom)); }
-    .label {
-      font-weight: 800;
-      grid-area: label;
-      align-self: end;
-      font-size: clamp(2.5rem, min(14vw, 13svh), 9rem);
-      line-height: 1;
-      letter-spacing: -0.04em;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .arrow {
-      width: clamp(1.75rem, min(7vw, 7svh), 4rem);
-      height: auto;
-      grid-area: arrow;
-      align-self: start;
-      stroke: currentColor;
-      transition: transform 150ms ease;
-    }
+/* Resume */
+.cv{display:grid;gap:3rem var(--gut);margin-top:clamp(2rem,4vw,3.5rem)}
+@media (min-width:800px){.cv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cv h3{padding-bottom:.9rem;border-bottom:var(--rule)}
+.cv li{padding:.85rem 0;border-bottom:1px solid #c9c5c3}
+@media (min-width:800px){.cv{grid-template-columns:1fr}.cv ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut)}}
+.cv strong{display:block;font-weight:700;font-size:1.25rem;line-height:1.3}
 
-    /* Hover / focus: the whole row floods red */
-    /* Hover only on real pointers, so taps don't leave a row stuck red */
-    @media (hover: hover) {
-      .links a:hover { background: var(--accent); color: var(--bg); }
-      .links a:hover .arrow { transform: translate(4px, -4px); }
-    }
-    .links a:focus-visible { background: var(--accent); color: var(--bg); }
-    .links a:focus-visible .arrow { transform: translate(4px, -4px); }
-    /* Instant tap feedback on touch */
-    .links a:active { background: var(--accent-pressed); color: var(--bg); transition: none; }
-
-    .links a:focus { outline: none; }
-    .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .links a, .arrow { transition: none; }
-      .links a:hover .arrow, .links a:focus-visible .arrow { transform: none; }
-    }
-  </style>
+/* Contact */
+.hi{margin-top:var(--gap);background:var(--red);color:#fff;padding-block:clamp(3rem,7vw,6rem) max(clamp(2.5rem,5vw,4rem),env(safe-area-inset-bottom))}
+.hi .lead{font-weight:600;font-size:clamp(1.375rem,2vw,1.875rem)}
+.hi ul{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.25rem}
+.hi li a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:1.375rem;letter-spacing:-.015em;padding:1rem 1.6rem;transition:background-color .15s,color .15s}
+@media (hover:hover){.hi li a:hover{background:#fff;color:var(--ink)}}
+.hi :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <h1 class="sr-only">bp</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="go" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol><symbol id="dn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol></svg>
 
-  <nav aria-label="Listen to bp">
-    <ul class="links" id="links">
-      <noscript>
-        <li><a href="https://open.spotify.com/artist/7HNSQ7MjClgngPMDwHLXV4"><span class="num">01</span><span class="label">Spotify</span></a></li>
-        <li><a href="https://music.apple.com/us/artist/bp/1835789821"><span class="num">02</span><span class="label">Apple Music</span></a></li>
-        <li><a href="https://youtube.com/@bpppppppppp"><span class="num">03</span><span class="label">YouTube</span></a></li>
-        <li><a href="https://www.instagram.com/bp"><span class="num">04</span><span class="label">Instagram</span></a></li>
-      </noscript>
+<header>
+  <h1 class="name wrap" aria-label="Benjamin Passmore, also known as Ben and bp">
+    <span class="word" aria-hidden="true"><b>B</b><i>en</i><i class="jamin">jamin</i></span>
+    <span class="word" aria-hidden="true"><b>P</b><i>assmore</i></span>
+  </h1>
+  <div class="intro wrap">
+    <img src="img/ben.jpg" width="1080" height="720" alt="Ben playing a DJ set outside on a deck, smiling down at the controller">
+    <div>
+      <p>I'm Ben. I've been making music for six years, and I put it out as bp.</p>
+      <p>I was always pretty tech savvy, but I really got into it at school a couple of years ago. Now I make apps and games too.</p>
+    </div>
+  </div>
+  <nav aria-label="On this page">
+    <ul class="doors">
+      <li><a class="flood down" href="#music"><strong>Music <svg aria-hidden="true"><use href="#dn"/></svg></strong><span>An EP, two singles and four DJ sets</span></a></li>
+      <li><a class="flood down" href="#apps"><strong>Apps + games <svg aria-hidden="true"><use href="#dn"/></svg></strong><span>Five on the App Store</span></a></li>
+      <li><a class="flood down" href="#resume"><strong>Resume <svg aria-hidden="true"><use href="#dn"/></svg></strong><span>Cybersecurity degree and certifications</span></a></li>
+      <li><a class="flood down" href="#contact"><strong>Work with me <svg aria-hidden="true"><use href="#dn"/></svg></strong><span>Websites, apps and music</span></a></li>
     </ul>
   </nav>
+</header>
 
-  <script>
-    /* ------------------------------------------------------------------
-       LINKS CONFIG — edit, add, remove or reorder links here.
-       One entry per line: { label: "Text shown", url: "https://..." }
-       (If you change these, update the <noscript> fallback above too.)
-       ------------------------------------------------------------------ */
-    const LINKS = [
-      { label: "Spotify",     url: "https://open.spotify.com/artist/7HNSQ7MjClgngPMDwHLXV4" },
-      { label: "Apple Music", url: "https://music.apple.com/us/artist/bp/1835789821" },
-      { label: "YouTube",     url: "https://youtube.com/@bpppppppppp" },
-      { label: "Instagram",   url: "https://www.instagram.com/bp" },
-    ];
+<main>
+<section id="music" class="block wrap">
+  <h2>Music</h2>
+  <p class="lead">Dance and house music, made to feel good.</p>
+  <div class="release">
+    <img src="img/ep.jpg" width="720" height="720" alt="Cover of BP the EP: white hand-drawn letters on coral red">
+    <div>
+      <h3>BP the EP</h3>
+      <p class="when">April 2026</p>
+      <ol>
+        <li class="t">save me</li>
+        <li class="t">THINK OF U (feat. inthedark)</li>
+        <li class="t">heart babe</li>
+        <li class="t">dance</li>
+      </ol>
+      <ul class="listen" aria-label="Listen and follow">
+        <li><a class="flood" href="https://open.spotify.com/artist/7HNSQ7MjClgngPMDwHLXV4">Spotify <svg aria-hidden="true"><use href="#go"/></svg></a></li>
+        <li><a class="flood" href="https://music.apple.com/us/artist/bp/1835789821">Apple Music <svg aria-hidden="true"><use href="#go"/></svg></a></li>
+        <li><a class="flood" href="https://youtube.com/@bpppppppppp">YouTube <svg aria-hidden="true"><use href="#go"/></svg></a></li>
+        <li><a class="flood" href="https://www.instagram.com/bp">Instagram <svg aria-hidden="true"><use href="#go"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
 
-    // Lucide "arrow-up-right" icon
-    const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+  <div class="sub">
+    <h3>DJ sets</h3>
+    <ul class="sets">
+      <li><a class="card" href="https://www.youtube.com/watch?v=HG9zAzHXfp8"><img loading="lazy" src="img/set-smoky.jpg" width="1100" height="619" alt="Ben DJing at an overlook in the mountains under heavy clouds"><h3>Great Smoky Mountains</h3></a></li>
+      <li><a class="card" href="https://www.youtube.com/watch?v=WrVcI3SWyYo"><img loading="lazy" src="img/set-beach.jpg" width="1100" height="619" alt="Ben DJing alone on a wide beach at sunset"><h3>Rüfüs Du Sol sunset beach mix</h3></a></li>
+      <li><a class="card" href="https://www.youtube.com/watch?v=Ffh3OZ_sHdY"><img loading="lazy" src="img/set-dusk.jpg" width="1100" height="619" alt="Ben DJing on a deck at dusk in a striped shirt"><h3>Live house set</h3></a></li>
+      <li><a class="card" href="https://www.youtube.com/watch?v=_oc7eUbTelI"><img loading="lazy" src="img/set-deck.jpg" width="1100" height="619" alt="Ben DJing on a deck with trees behind"><h3>Freestyle evening set</h3></a></li>
+    </ul>
+  </div>
 
-    // Render rows: index number, label, arrow (links open in the same tab)
-    document.getElementById("links").innerHTML = LINKS.map(({ label, url }, i) =>
-      `<li><a href="${url}"><span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="label">${label}</span>${ARROW}</a></li>`
-    ).join("");
-  </script>
+  <div class="sub">
+    <h3>Singles</h3>
+    <div class="singles" style="margin-top:2rem">
+      <a class="card" href="https://music.apple.com/us/album/beeh-beeh-single/1848398471"><img loading="lazy" src="img/beeh.jpg" width="480" height="480" alt="Cover of beeh beeh: the green leather interior of a classic car"><h3>beeh beeh</h3><p class="when">October 2025</p></a>
+      <a class="card" href="https://music.apple.com/us/album/falling-single/1836513029"><img loading="lazy" src="img/falling.jpg" width="480" height="480" alt="Cover of Falling: an astronaut floating in a pink and blue sky"><h3>Falling</h3><p class="when">September 2025</p></a>
+    </div>
+  </div>
+</section>
 
-  <!-- ANALYTICS SLOT: paste an analytics snippet (e.g. GoatCounter) here. None enabled. -->
+<section id="apps" class="block wrap">
+  <h2>Apps + games</h2>
+  <div class="sub" style="margin-top:clamp(2rem,4vw,3.5rem)">
+    <h3>Orange Cat Studios</h3>
+    <p class="lead text" style="margin-top:.75rem">My game studio. Calm puzzle games with nothing in the way. <a href="https://playorangecat.com">playorangecat.com</a></p>
+    <ul class="apps">
+      <li><img loading="lazy" src="img/arrows.jpg" width="320" height="320" alt=""><div><h3>Arrows</h3><p>A quiet logic puzzle. Slide every arrow off the board, in the right order.</p></div><div class="get"><a href="https://apps.apple.com/us/app/arrows-by-orange-cat-studios/id6832803887" aria-label="Arrows on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.orangecatstudios.arrows" aria-label="Arrows on Google Play">Google Play</a></div></li>
+      <li><img loading="lazy" src="img/2048.jpg" width="320" height="320" alt=""><div><h3>2048</h3><p>A clean take on the classic, with a new Daily Challenge every day.</p></div><div class="get"><a href="https://apps.apple.com/us/app/2048-by-orange-cat-studios/id6816560855" aria-label="2048 on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.orangecatstudios.play2048" aria-label="2048 on Google Play">Google Play</a></div></li>
+      <li><img loading="lazy" src="img/sudoku.jpg" width="320" height="320" alt=""><div><h3>Warmboard Sudoku</h3><p>Five levels, a daily puzzle, and a wooden board.</p></div><div class="get"><a href="https://apps.apple.com/us/app/warmboard-sudoku/id6787597508" aria-label="Warmboard Sudoku on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.orangecatstudios.sudoku" aria-label="Warmboard Sudoku on Google Play">Google Play</a></div></li>
+    </ul>
+  </div>
+  <div class="sub">
+    <h3>Apps</h3>
+    <ul class="apps">
+      <li><img loading="lazy" src="img/getsorted.jpg" width="320" height="320" alt=""><div><h3>get sorted.</h3><p>A calm, simple to-do list.</p></div><div class="get"><a href="https://apps.apple.com/us/app/get-sorted/id6837814012" aria-label="get sorted on the App Store">App Store</a></div></li>
+      <li><img loading="lazy" src="img/foryou.jpg" width="320" height="320" alt=""><div><h3>For You, Always</h3><p>Press the button and get a new love note every time.</p></div><div class="get"><a href="https://apps.apple.com/us/app/for-you-always/id6775051247" aria-label="For You, Always on the App Store">App Store</a></div></li>
+    </ul>
+  </div>
+</section>
 
+<section class="block wrap" aria-labelledby="story">
+  <h2 id="story">How I got here</h2>
+  <table class="lanes">
+    <thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">When</span></th><th scope="col">Music</th><th scope="col">Tech</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Six years ago</th><td>Started making music</td><td></td></tr>
+      <tr><th scope="row">2022 to 2023</th><td>Studied audio engineering and music production</td><td></td></tr>
+      <tr><th scope="row">Fall 2024</th><td></td><td>Started a cybersecurity degree</td></tr>
+      <tr><th scope="row">Spring 2025</th><td></td><td>Earned A+, Network+ and Security+</td></tr>
+      <tr><th scope="row">Fall 2025</th><td>Released Falling and beeh beeh</td><td></td></tr>
+      <tr class="meet"><th scope="row">April 2026</th><td>Released BP the EP</td><td>Finished my degree</td></tr>
+      <tr><th scope="row">June 2026</th><td></td><td>For You, Always, my first app on the App Store</td></tr>
+      <tr><th scope="row">August 2026</th><td></td><td>Warmboard Sudoku, my first game</td></tr>
+      <tr><th scope="row">October 2026</th><td></td><td>2048</td></tr>
+      <tr><th scope="row">November 2026</th><td></td><td>get sorted.</td></tr>
+      <tr><th scope="row">December 2026</th><td></td><td>Arrows</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="resume" class="block wrap">
+  <h2>Resume</h2>
+  <div class="cv">
+    <div>
+      <h3>Education</h3>
+      <ul>
+        <li><strong>B.S. in Cybersecurity and Information Assurance</strong>Western Governors University, 2026</li>
+        <li><strong>Certificate in Audio Engineering and Music Production</strong>Recording Radio and Film Connection &amp; CASA Schools, 2023</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Certifications</h3>
+      <ul>
+        <li><strong>PenTest+</strong>CompTIA, 2026</li>
+        <li><strong>CySA+</strong>CompTIA, 2026</li>
+        <li><strong>Security+</strong>CompTIA, 2025</li>
+        <li><strong>Network+</strong>CompTIA, 2025</li>
+        <li><strong>A+</strong>CompTIA, 2025</li>
+        <li><strong>Linux Essentials</strong>Linux Professional Institute, 2025</li>
+        <li><strong>ITIL 4 Foundation</strong>PeopleCert, 2025</li>
+        <li><strong>Network Security Professional (CNSP)</strong>CompTIA, 2026</li>
+        <li><strong>Network Vulnerability Assessment Professional (CNVP)</strong>CompTIA, 2026</li>
+        <li><strong>Security Analytics Professional (CSAP)</strong>CompTIA, 2026</li>
+        <li><strong>Secure Infrastructure Specialist (CSIS)</strong>CompTIA, 2025</li>
+        <li><strong>IT Operations Specialist (CIOS)</strong>CompTIA, 2025</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead text">Hiring? <a href="#contact">Ask me for the full resume.</a></p>
+</section>
+</main>
+
+<footer id="contact" class="hi">
+  <div class="wrap">
+    <h2>Work with me</h2>
+    <p class="lead">Need a website or an app? Have a job, or a track in mind? Send me a message.</p>
+    <ul>
+      <li><a href="https://www.instagram.com/bp">Message me on Instagram</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
